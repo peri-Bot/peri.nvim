@@ -9,3 +9,5 @@ vim.api.nvim_create_autocmd('TextYankPost', {
     vim.highlight.on_yank()
   end,
 })
+vim.cmd 'highlight Normal guibg=none ctermbg=none'
+vim.cmd 'highlight NonText guibg=none'
