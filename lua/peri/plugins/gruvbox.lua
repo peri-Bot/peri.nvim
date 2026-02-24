@@ -1,15 +1,30 @@
 return {
   'ellisonleao/gruvbox.nvim',
-  priority = 1000, -- Make sure to load this before all the other start plugins.
-  init = function()
-    -- Load the colorscheme here.
-    -- Like many other themes, this one has different styles, and you could load
-    -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-    vim.g.gruvbox_contrast_dark = 'soft'
-    vim.g.gruvbox_termcolors = 256
-    vim.cmd.colorscheme 'gruvbox'
-
-    -- You can configure highlights by doing something like:
-    -- vim.cmd.hi 'Comment gui=none'
+  priority = 1000,
+  config = function()
+    require('gruvbox').setup {
+      terminal_colors = true,
+      undercurl = true,
+      underline = true,
+      bold = true,
+      italic = {
+        strings = false,
+        comments = true,
+        operators = false,
+        folds = true,
+      },
+      strikethrough = true,
+      invert_selection = false,
+      invert_signs = false,
+      invert_tabline = false,
+      invert_intend_guides = false,
+      inverse = true, -- invert background for search, highlight, statusline and errors
+      contrast = 'hard', -- This makes the background dark like the first image
+      palette_overrides = {},
+      overrides = {},
+      dim_inactive = false,
+      transparent_mode = false,
+    }
+    vim.cmd 'colorscheme gruvbox'
   end,
 }
