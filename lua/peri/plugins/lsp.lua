@@ -146,6 +146,8 @@ return {
     local capabilities = vim.lsp.protocol.make_client_capabilities()
     capabilities = vim.tbl_deep_extend('force', capabilities, require('cmp_nvim_lsp').default_capabilities())
 
+    local mason_packages = vim.fn.stdpath 'data' .. '/mason/packages'
+    local vue_language_server_path = mason_packages .. '/vue-language-server/node_modules/@vue/language-server'
     -- Enable the following language servers
     --  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
     --
@@ -168,6 +170,22 @@ return {
       -- But for many setups, the LSP (`tsserver`) will work just fine
       -- tsserver = {},
       --
+
+      -- 2. TypeScript / Javascript
+      ts_ls = {
+        filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' },
+        init_options = {
+          plugins = {
+            {
+              name = '@vue/typescript-plugin',
+              location = vue_language_server_path,
+              languages = { 'vue' },
+            },
+          },
+        },
+      },
+
+      vue_ls = {},
 
       lua_ls = {
         -- cmd = {...},
